@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfólio de Giovane Zanzarini Iano</title>
+<meta name="claude:search" content="Portfólio de uma página para estudante de Engenharia da Computação da Facens. Um chip de 8 pinos mostra as tecnologias e filtra os projetos, com seções de trajetória, cursos, idiomas e contato. Serve como site pessoal ou currículo online.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f5;--ink:#10233f;--soft:#4a5b75;--line:#c5cfdb;--blue:#1d4ed8;--on:#fff;--gold:#c8981f;--chip:#14294a;--chiptext:#eef4ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1726;--ink:#e6eef9;--soft:#9fb0c8;--line:#26395a;--blue:#7aa5ff;--on:#08111f;--gold:#e0b44a;--chip:#1b2f50}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1726;--ink:#e6eef9;--soft:#9fb0c8;--line:#26395a;--blue:#7aa5ff;--on:#08111f;--gold:#e0b44a;--chip:#1b2f50}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main,header,footer{max-width:1040px;margin:auto;padding:0 24px}
+h1,h2,h3,.f{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.6rem,7vw,4.5rem);margin:0 0 16px;overflow-wrap:anywhere}
+h2{font-size:2rem;margin:0 0 24px}
+h3{margin:0;font-size:1.3rem}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:20px}
+nav{display:flex;gap:20px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:72px 0}
+.hero p{font-size:1.15rem;color:var(--soft);max-width:44ch}
+.btn{display:inline-block;margin:8px 8px 0 0;padding:11px 20px;border:2px solid var(--blue);border-radius:4px;text-decoration:none;font-weight:600}
+.btn.p{background:var(--blue);color:var(--on)}
+.chip{display:grid;grid-template-columns:1fr minmax(110px,150px) 1fr;align-items:stretch}
+.pins{display:flex;flex-direction:column;justify-content:space-around;gap:12px;padding:20px 0}
+.pin{display:flex;align-items:center;gap:0;background:none;border:0;padding:0;color:var(--ink);font:600 .95rem "Chakra Petch",sans-serif;cursor:pointer;min-height:40px}
+.pin span{padding:6px 8px;border-radius:4px;flex:1;text-align:right}
+.pin::after{content:"";width:28px;height:12px;background:var(--gold)}
+.r .pin{flex-direction:row-reverse}
+.r .pin span{text-align:left}
+.pin:hover span{background:var(--line)}
+.pin[aria-pressed="true"] span{background:var(--blue);color:var(--on)}
+.die{position:relative;background:var(--chip);color:var(--chiptext);border-radius:8px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:16px 8px;min-height:290px}
+.die::before{content:"";position:absolute;top:0;left:50%;width:36px;height:18px;margin-left:-18px;background:var(--bg);border-radius:0 0 18px 18px}
+.die b{font-size:1.5rem}
+.hint{text-align:center;color:var(--soft);font-size:.9rem}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:1fr 2fr;gap:12px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.proj p{margin:0 0 8px}
+.proj small,li small{color:var(--soft);font-size:.9rem}
+.tag{display:inline-block;border:1px solid var(--gold);border-radius:4px;padding:0 6px;font-size:.8rem}
+ol{list-style:none;margin:0;padding:0}
+li{position:relative;padding:0 0 28px 28px;border-left:2px solid var(--gold)}
+li::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;background:var(--gold)}
+li:last-child{border-color:transparent;padding-bottom:0}
+footer{padding-top:24px;padding-bottom:32px;color:var(--soft);font-size:.9rem}
+@media (max-width:760px){.chip{grid-template-columns:1fr 112px 1fr}.pin::after{width:14px}.hero{grid-template-columns:1fr;padding:40px 0}.proj{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <b class="f" data-k="nome"></b>
+  <nav><a href="#projetos">Projetos</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <h1 data-k="nome"></h1>
+      <p data-k="bio"></p>
+      <a class="btn p" href="#projetos">Ver projetos</a><a class="btn" href="#contato">Falar comigo</a>
+    </div>
+    <div>
+      <div class="chip">
+        <div class="pins"></div>
+        <div class="die f"><b>8º</b>semestre<br>Eng. da Computação<br>Facens</div>
+        <div class="pins r"></div>
+      </div>
+      <p class="hint" id="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <section id="projetos"><h2>Projetos</h2><div id="lista"></div></section>
+  <section id="trajetoria"><h2>Trajetória</h2><ol id="tempo"></ol></section>
+  <section id="cursos"><h2>Cursos, idiomas e ferramentas</h2><p>Inglês avançado e espanhol básico.</p><p>Inglês no CCBEU: Kids (2016), Young (2020) e Prime Max (2021). Curso de desenvolvimento de jogos na Udemy.</p><p>Ferramentas: Visual Studio Code, IntelliJ IDEA, Figma e Pacote Office.</p></section>
+  <section id="contato"><h2>Contato</h2><p data-k="chamada"></p><div id="links"></div></section>
+</main>
+<footer data-k="nome"></footer>
+<script>
+// ===== EDITE SEUS DADOS AQUI =====
+const D = {
+  nome: "Giovane Zanzarini Iano",
+  bio: "Estudante de Engenharia da Computação na Facens, com formação técnica em Automação Industrial. Busco um estágio em TI.",
+  chamada: "Moro em Sorocaba, SP, e estou em busca de um estágio em TI para ganhar experiência profissional.",
+  skills: ["C","Python","Java","SQL","Front-end","Back-end","Arduino","Hardware"], // 8 pinos
+  projetos: [
+    {nome:"Scan_Paciente", desc:"Site de auxílio a médicos que facilita a visualização e a alteração de prontuários de pacientes. Atuei no back-end, implementando funcionalidades e corrigindo erros, e também no front-end, usando o Figma.", usa:["Java","Back-end","Front-end","Figma"], link:"https://github.com/Giovane-Z-I/Scan_Paciente"},
+    {nome:"Study-Track", desc:"Projeto voltado a estudantes, que auxilia nos estudos por meio da gamificação de tarefas. Atuei no back-end, implementando funcionalidades e corrigindo erros.", usa:["TypeScript","Back-end"], link:"https://github.com/Giovane-Z-I/Study-Track"},
+    {nome:"Alimentador automático para cães", desc:"Alimentação automática com controle por Arduino, desenvolvida em equipe. Atuei nas ideias, na montagem mecânica e elétrica e na programação.", usa:["Arduino","Hardware"], link:""},
+    {nome:"Semáforo para deficientes visuais", desc:"Controle automático de semáforo voltado a pessoas com deficiência visual, desenvolvido em equipe. Atuei nas ideias, na montagem mecânica e elétrica e na programação.", usa:["Hardware"], link:""},
+    {nome:"Manutenção e redes no Grupo Berigo", desc:"Trabalhos de manutenção de hardware e software de computadores e auxílio na instalação da rede Wi-Fi na empresa Grupo Berigo.", usa:["Hardware"], link:""}
+  ],
+  trajetoria: [
+    ["Agora","8º semestre de Engenharia da Computação na Facens, período noturno."],
+    ["Na prática","Formatação de notebooks, montagem de PCs e consertos simples de periféricos."],
+    ["2022","Automação Industrial integrado ao Ensino Médio, Etec Armando Pannunzio, período integral."]
+  ],
+  links: {"giovanezanza@gmail.com":"mailto:giovanezanza@gmail.com","GitHub":"https://github.com/Giovane-Z-I"}
+};
+// ===== FIM DOS DADOS =====
+const $ = s => document.querySelector(s);
+const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; };
+document.querySelectorAll("[data-k]").forEach(e => e.textContent = D[e.dataset.k]);
+let ativo = null;
+const cols = document.querySelectorAll(".pins");
+D.skills.forEach((s, i) => {
+  const b = el("button", "", "pin");
+  b.type = "button";
+  b.dataset.s = s;
+  b.append(el("span", s));
+  b.onclick = () => { ativo = ativo === s ? null : s; render(); };
+  cols[i < 4 ? 0 : 1].append(b);
+});
+function render() {
+  document.querySelectorAll(".pin").forEach(p => p.setAttribute("aria-pressed", p.dataset.s === ativo));
+  const itens = D.projetos.filter(p => !ativo || p.usa.includes(ativo));
+  $("#status").textContent = ativo
+    ? "Clique de novo para ver todos os projetos."
+    : "Clique em um pino para filtrar os projetos.";
+  $("#lista").replaceChildren(...itens.map(p => {
+    const a = el("article", "", "proj"), t = el("div"), c = el("div");
+    t.append(el("h3", p.nome));
+    c.append(el("p", p.desc), el("small", "Envolve " + p.usa.join(", ")));
+    if (p.link) { const l = el("a", " Ver código"); l.href = p.link; l.target = "_blank"; l.rel = "noopener"; c.append(l); }
+    a.append(t, c);
+    return a;
+  }));
+  if (!itens.length) $("#lista").append(el("p", `Ainda não há um projeto com ${ativo} publicado aqui.`));
+}
+D.trajetoria.forEach(([q, o]) => { const li = el("li"); li.append(el("h3", q), el("small", o)); $("#tempo").append(li); });
+Object.entries(D.links).forEach(([n, u]) => { const a = el("a", n, "btn"); a.href = u; a.target = "_blank"; a.rel = "noopener"; $("#links").append(a); });
+render();
+</script>
+</body>
+</html>
